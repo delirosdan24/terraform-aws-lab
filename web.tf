@@ -55,7 +55,7 @@ resource "aws_instance" "web" {
   user_data = join("\n", [
     "#!/bin/bash",
     "dnf install -y httpd",
-    "echo '<h1>Deployed by Deli with Terraform</h1>' > /var/www/html/index.html",
+    "echo '<!DOCTYPE html><title>Terraform AWS Lab</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#0f172a;color:#fff;font-family:sans-serif}h1{font-size:48px;margin:0}p{color:#94a3b8;font-size:22px}</style><h1>Deployed by Deli with Terraform</h1><p>VPC + EC2 + Apache on AWS Singapore</p>' > /var/www/html/index.html",
     "systemctl enable --now httpd"
   ])
 
